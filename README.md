@@ -1,9 +1,16 @@
 # Folder Player
-This personal project was started in 2016 due to a complete lack of folder player options for the Windows platform. It plays audio files by folders, hence there is no need to create a customized cumbersome playlist; the folder itself is the playlist. 
 
 <img width="895" height="595" alt="project-music-player" src="https://github.com/user-attachments/assets/dc24fc55-df0e-4a19-8e69-aeb920f0316f" />
 
-## Getting started
+A lightweight Windows audio player where the folder *is* the playlist. Drag in your music folders and play them, with no playlists to build or maintain. It started in 2016, because Windows had no good folder-based player.
+
+- **Folders as playlists.** Add a folder once and play it top to bottom, shuffled or on repeat.
+- **Remembers your setup.** Folders, volume, shuffle and repeat are kept between sessions.
+- **Common formats.** It plays MP3, WMA, M4A, AAC, WAV and FLAC with no extra codecs.
+- **Portable.** Unzip and run. Nothing is installed, and nothing is written outside its folder.
+- **One-click updates.** *Check for updates* in the About box downloads and installs the latest release.
+
+## Usage
 
 ### Install
 
@@ -15,8 +22,20 @@ The **i** button in the title bar opens an About box with a **Check for updates*
 
 If the folder you unzipped into is read-only, the update is refused before anything is downloaded, and the existing install is left alone.
 
-# For developers
-## Building
+### Using it
+
+Drag a folder onto the left-hand list to add it as a playlist; the app remembers your folders, volume, shuffle and repeat settings in `MainConfig.xml`, which it creates next to the executable on first run.
+
+Supported formats are the ones the WPF `MediaElement` can decode without extra codecs: `.mp3`, `.wma`, `.m4a`, `.aac`, `.wav` and `.flac`.
+
+#### File associations
+
+To make Folder Player available as a handler for audio files, run `Register-FileAssociations.bat` from the app folder. It writes only under `HKEY_CURRENT_USER`, so no administrator rights are needed.
+
+Windows 8 and later protect the default-handler choice with a per-user hash, so no script can silently claim it. The script registers the app properly and then opens **Settings → Apps → Default apps**, where you make it the default in one click. Run `Register-FileAssociations.bat /remove` to undo the registration.
+
+## For Developers
+### Building
 
 Open `AudioPlayer.sln` in Visual Studio 2015 or later and build (Debug or Release). The project targets .NET Framework 4.5 and has no NuGet or third-party dependencies, so a clean clone builds as-is.
 
@@ -28,19 +47,7 @@ msbuild AudioPlayer.sln /p:Configuration=Release
 
 The output lands in `audioplayer\bin\Release\`.
 
-## Running
-
-Run `AudioPlayer.exe`. Drag a folder onto the left-hand list to add it as a playlist; the app remembers your folders, volume, shuffle and repeat settings in `MainConfig.xml`, which it creates next to the executable on first run.
-
-Supported formats are the ones the WPF `MediaElement` can decode without extra codecs: `.mp3`, `.wma`, `.m4a`, `.aac`, `.wav` and `.flac`.
-
-### File associations
-
-To make Folder Player available as a handler for audio files, run `Register-FileAssociations.bat` from the output folder (it is copied next to the executable at build time). It writes only under `HKEY_CURRENT_USER`, so no administrator rights are needed.
-
-Windows 8 and later protect the default-handler choice with a per-user hash, so no script can silently claim it. The script registers the app properly and then opens **Settings → Apps → Default apps**, where you make it the default in one click. Run `Register-FileAssociations.bat /remove` to undo the registration.
-
-## Tests
+### Tests
 
 `Tests\Run-VersionTests.cmd` compiles and runs the checks over `audioplayer\Update\VersionUtil.cs` - version parsing, comparison and release-asset picking. It uses the `csc.exe` that ships with .NET Framework 4, so there is nothing to install and nothing added to the solution.
 
@@ -65,7 +72,7 @@ Worth exercising once each as well: already on the latest ("Version X is the lat
 
 </details>
 
-## Releases
+### Releases
 
 Tagged releases carry a prebuilt zip; the build output is not committed to the repository.
 
@@ -101,7 +108,7 @@ The in-app updater reads `/releases/latest`, so a release has to hold to three r
 
 </details>
 
-## Licence
+### Licence
 
 MIT — see [LICENSE](LICENSE).
 
